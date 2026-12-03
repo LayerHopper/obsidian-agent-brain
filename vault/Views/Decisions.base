@@ -1,0 +1,38 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("Decisions")
+    - file.name != "README"
+    - '!file.name.contains("Conflicted copy")'
+    - '!file.name.contains("sync-conflict")'
+properties:
+  file.name:
+    displayName: Decision
+  note.date:
+    displayName: Date
+  note.status:
+    displayName: Status
+views:
+  - type: table
+    name: Latest
+    filters:
+      and:
+        - status != "superseded"
+        - status != "rejected"
+    order:
+      - file.name
+      - note.date
+      - status
+    sort:
+      - property: file.name
+        direction: DESC
+    limit: 5
+  - type: table
+    name: All
+    order:
+      - file.name
+      - note.date
+      - status
+    sort:
+      - property: file.name
+        direction: DESC

@@ -1,0 +1,24 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("Sources")
+    - file.name != "README"
+    - '!file.name.contains("Conflicted copy")'
+    - '!file.name.contains("sync-conflict")'
+properties:
+  file.name:
+    displayName: Source
+  note.url:
+    displayName: Found at
+  note.date:
+    displayName: Date
+views:
+  - type: table
+    name: All
+    order:
+      - file.name
+      - url
+      - note.date
+    sort:
+      - property: file.mtime
+        direction: DESC

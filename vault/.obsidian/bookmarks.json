@@ -1,0 +1,7 @@
+{
+  "items": [
+    { "type": "file", "path": "Home.md" },
+    { "type": "file", "path": "AGENTS.md" },
+    { "type": "file", "path": "System/Gardener log.md" }
+  ]
+}

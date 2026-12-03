@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.test-tmp/
+*.sqlite
+*.sqlite-*
+.env*
+*.token
+.DS_Store

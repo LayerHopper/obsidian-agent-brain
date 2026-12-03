@@ -1,0 +1,24 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("People")
+    - file.name != "README"
+    - '!file.name.contains("Conflicted copy")'
+    - '!file.name.contains("sync-conflict")'
+properties:
+  file.name:
+    displayName: Name
+  note.aliases:
+    displayName: Also known as
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: All
+    order:
+      - file.name
+      - aliases
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: ASC

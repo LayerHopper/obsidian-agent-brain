@@ -1,0 +1,40 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("Inbox")
+    - file.name != "README"
+    - '!file.name.contains("Conflicted copy")'
+    - '!file.name.contains("sync-conflict")'
+properties:
+  file.name:
+    displayName: Inbox note
+  note.agent:
+    displayName: From
+  note.captured:
+    displayName: Captured
+  note.processed:
+    displayName: Processed
+views:
+  - type: table
+    name: Open
+    filters:
+      and:
+        - processed == null
+    order:
+      - file.name
+      - agent
+      - captured
+    sort:
+      - property: file.ctime
+        direction: DESC
+    limit: 10
+  - type: table
+    name: All
+    order:
+      - file.name
+      - agent
+      - captured
+      - processed
+    sort:
+      - property: file.ctime
+        direction: DESC
