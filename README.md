@@ -1,8 +1,25 @@
 # obsidian-agent-brain
 
-A skeleton for a second brain in Obsidian that a human and their AI agents use together. The agents (Claude Code, Codex, Gemini CLI and others) read the same rules at every start, record their results on their own and find each other's knowledge again. A **gardener**, a scheduled agent, files new material and keeps everything lean. The human sees it all in Obsidian.
+[![tests](https://github.com/LayerHopper/obsidian-agent-brain/actions/workflows/tests.yml/badge.svg)](https://github.com/LayerHopper/obsidian-agent-brain/actions/workflows/tests.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-The repo contains **only the structure**, no content. Areas, projects and people are created during setup, in conversation with your own agent. The template grew out of a vault that has been running for months with a dozen agents on five machines. The mistakes made there are already taken into account here (see [`docs/why-this-way.md`](docs/why-this-way.md)).
+A shared second brain in Obsidian for you and your AI agents. The agents (Claude Code, Codex, Gemini CLI and others) read the same rules at every start, record their results on their own and find each other's knowledge again. A **gardener**, a scheduled agent, files new material and keeps everything lean. You see it all in Obsidian.
+
+![You and your agents capture into Inbox/. The scheduled gardener integrates it into one main note per topic and keeps one-line summaries in Areas and Home.](docs/images/how-it-works.svg)
+
+## Why this exists
+
+This template comes out of a vault that one human and about a dozen agents on five machines have used together for months. Without firm rules, it degraded fast:
+
+- **The home page grew to 91 KB,** with a single line of 48,000 characters. It made up three quarters of what every agent read at every start, about 30,000 tokens.
+- **One project note grew from about 120 to 350 KB in a week.** The current state sat at the very bottom, under dozens of addenda.
+- **33 conflict copies piled up,** probably because two sync programs took turns on the same folder.
+- **The gardener agent wrote a bad habit into its own instructions:** append instead of rewrite, while the home page was already growing by about 9 KB a day.
+
+Each of these problems has a fix built in here: one contract for all agents, one writer for existing notes, hard size limits and checks that catch drift early. The full list is in [`docs/why-this-way.md`](docs/why-this-way.md).
+
+The repo contains **only the structure**, no content. Your areas, projects and people are created during setup, in conversation with your own agent.
 
 ## Setup: one sentence to your agent
 
@@ -17,20 +34,6 @@ The repo contains **only the structure**, no content. Areas, projects and people
 The agent then guides you step by step through everything else: creating the vault, opening Obsidian, choosing a sync method, creating areas and projects in conversation, connecting and testing itself, setting up the gardener. You need Obsidian (free, https://obsidian.md), Python 3.10 or later and at least one agent with file and shell access.
 
 ## How it works
-
-```
-  You (Obsidian, Ctrl+N)  Agents (after every larger task)
-            \                    /
-             v                  v
-               Inbox/  (everything new, unsorted)
-                  |
-                  |  gardener, 2-3x a day: integrate, mark, archive
-                  v
-   Projects/  Notes/  People/  Decisions/  Sources/   (exactly one note per topic)
-                  |
-                  v
-   Areas/ (one line per project)  ->  Home.md (one line per area)
-```
 
 - **Capture is open to all:** Everyone writes into the inbox, without a form and without sorting.
 - **One does the upkeep:** Only the gardener changes existing notes in the background. This prevents agents from overwriting each other.
@@ -81,6 +84,8 @@ Only system files (contract, rules, templates, views) that are unchanged since t
 python3 -m unittest discover -s tools      # tests for brain.py, setup.py and gardener.py
 python3 tools/brain.py lint --vault vault  # the template itself must be clean
 ```
+
+GitHub Actions runs both on Linux, macOS and Windows with Python 3.10 and 3.13, for every push and pull request.
 
 ## License
 

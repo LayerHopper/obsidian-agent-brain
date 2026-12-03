@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" role="img" aria-labelledby="title desc">
+  <title id="title">How obsidian-agent-brain works</title>
+  <desc id="desc">You and your AI agents capture everything new in Inbox/. Only the scheduled gardener edits existing notes: it integrates the inbox into one main note per topic and keeps one-line summaries in Areas and Home.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9ca3af"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/>
+    </marker>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      text.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .head { fill: #111827; font-size: 15px; font-weight: 600; }
+      .sub { fill: #6b7280; font-size: 12.5px; }
+      .small { fill: #6b7280; font-size: 11.5px; }
+      .folder { fill: #111827; font-size: 13px; }
+      .box { fill: #f9fafb; stroke: #e5e7eb; stroke-width: 1.2; }
+      .wire { fill: none; stroke: #9ca3af; stroke-width: 1.6; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="919" height="439" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+
+  <!-- Who writes -->
+  <rect class="box" x="32" y="72" width="248" height="70" rx="10"/>
+  <text class="head" x="52" y="101">You</text>
+  <text class="sub" x="52" y="123">Obsidian · Ctrl+N</text>
+
+  <rect class="box" x="32" y="162" width="248" height="70" rx="10"/>
+  <text class="head" x="52" y="191">Your agents</text>
+  <text class="sub" x="52" y="213">Claude Code · Codex · Gemini CLI</text>
+
+  <path class="wire" d="M280 107 C302 107 300 140 316 140" marker-end="url(#arrow)"/>
+  <path class="wire" d="M280 197 C302 197 300 168 316 168" marker-end="url(#arrow)"/>
+
+  <!-- Inbox -->
+  <rect x="320" y="108" width="172" height="92" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="head mono" x="340" y="139" style="fill:#92400e">Inbox/</text>
+  <text class="sub" x="340" y="162">everything new,</text>
+  <text class="sub" x="340" y="180">unsorted</text>
+
+  <path class="wire" d="M492 154 L536 154" marker-end="url(#arrow)"/>
+
+  <!-- Gardener -->
+  <rect x="540" y="102" width="176" height="104" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.2"/>
+  <text class="head" x="558" y="133" style="fill:#5b21b6">Gardener</text>
+  <text class="sub" x="558" y="156">scheduled, 2–3× a day</text>
+  <text class="sub" x="558" y="175">integrates, archives,</text>
+  <text class="sub" x="558" y="193">keeps notes lean</text>
+
+  <text x="518" y="262" text-anchor="middle" style="fill:#374151;font-size:13px;font-weight:500">Everyone captures. Only the gardener edits.</text>
+
+  <path d="M716 154 L760 152" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+
+  <!-- One main note per topic -->
+  <text class="small" x="888" y="52" text-anchor="end">one main note per topic</text>
+  <rect class="box" x="764" y="64" width="124" height="30" rx="8"/>
+  <text class="folder mono" x="780" y="84">Projects/</text>
+  <rect class="box" x="764" y="100" width="124" height="30" rx="8"/>
+  <text class="folder mono" x="780" y="120">Notes/</text>
+  <rect class="box" x="764" y="136" width="124" height="30" rx="8"/>
+  <text class="folder mono" x="780" y="156">People/</text>
+  <rect class="box" x="764" y="172" width="124" height="30" rx="8"/>
+  <text class="folder mono" x="780" y="192">Decisions/</text>
+  <rect class="box" x="764" y="208" width="124" height="30" rx="8"/>
+  <text class="folder mono" x="780" y="228">Sources/</text>
+
+  <path class="wire" d="M826 240 L826 280" marker-end="url(#arrow)"/>
+
+  <!-- Summaries -->
+  <rect class="box" x="716" y="284" width="172" height="58" rx="10"/>
+  <text class="folder mono" x="732" y="309">Areas/ → Home.md</text>
+  <text class="small" x="732" y="328">one-line summaries</text>
+
+  <!-- Guard rails -->
+  <rect class="box" x="32" y="360" width="248" height="56" rx="10"/>
+  <text class="folder mono" x="48" y="383" style="font-weight:600">AGENTS.md</text>
+  <text class="small" x="48" y="402">one contract, read at every start</text>
+
+  <rect class="box" x="292" y="360" width="248" height="56" rx="10"/>
+  <text class="folder mono" x="308" y="383" style="font-weight:600">brain.py lint</text>
+  <text class="small" x="308" y="402">checks sizes, conflicts and links</text>
+
+  <rect class="box" x="552" y="360" width="336" height="56" rx="10"/>
+  <text class="head" x="568" y="383" style="font-size:13px">Evidence on every statement</text>
+  <text class="small" x="568" y="402">Verified · Reported · Inference · Option · TBD</text>
+</svg>
