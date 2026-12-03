@@ -5,6 +5,7 @@
 - Everything in English: contract, rules, templates, views, tools, gardener and docs.
 - Renamed to English: note properties (`as_of`, `processed`, `targets`, …), status values, system files (`System/Gardener.md`, `System/Agent registry.md`, …), lint codes and command options (`--dry-run`, `--yes`, `offload`, …).
 - Vaults set up with 1.x keep working with the 1.x tools, but `setup.py --update` cannot convert them.
+- The tools compare resolved paths, so they also work when the vault path goes through a symlink or a Windows short name. The tests run on Linux, macOS and Windows.
 
 ## 1.3.0 (2026-12-03)
 

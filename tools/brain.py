@@ -532,6 +532,7 @@ def content_hash(text: str) -> str:
 
 
 def inbox_path(root: Path, path: str) -> Path:
+    root = root.resolve()  # compare like with like: symlinks (/var on macOS) and short names (RUNNER~1 on Windows)
     p = (root / path).resolve() if not Path(path).is_absolute() else Path(path).resolve()
     try:
         r = rel(root, p)
@@ -543,6 +544,7 @@ def inbox_path(root: Path, path: str) -> Path:
 
 
 def mark(root: Path, path: str, targets: list[str], note: str | None, today: dt.date | None = None) -> dict:
+    root = root.resolve()
     p = inbox_path(root, path)
     today = today or dt.date.today()
     text = read(p).replace("\r\n", "\n")
@@ -597,6 +599,7 @@ def archive(root: Path, dry_run: bool = False) -> dict:
 
 def move(root: Path, source: str, dest: str) -> dict:
     """Moves a file within the vault. Never overwrites, never leaves the vault."""
+    root = root.resolve()
     src = (root / source).resolve()
     dst = (root / dest).resolve()
     for p in (src, dst):
@@ -638,6 +641,7 @@ def offload(root: Path, path: str, until: dt.date, yes: bool = False) -> dict:
     """Moves H2 sections with a date up to and including `until` word for word (headings one level lower)
     into `<note> - History until <until>.md` next to the note and links them in the History section.
     Without yes=True only a dry run."""
+    root = root.resolve()
     p = (root / path).resolve()
     try:
         r = rel(root, p)
@@ -728,7 +732,7 @@ def start_files(root: Path, home: Path | None = None) -> list[dict]:
         if not (m_id and m_vault):
             continue
         try:
-            same = Path(m_vault.group(1)).expanduser().resolve() == root
+            same = Path(m_vault.group(1)).expanduser().resolve() == root.resolve()
         except OSError:
             same = False
         if not same:

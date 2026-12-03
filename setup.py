@@ -327,7 +327,7 @@ def main(argv=None, home: Path | None = None) -> int:
     ap.add_argument("--yes", action="store_true", help="with --update, also replace locally changed files (with a backup)")
     ap.add_argument("--dry-run", action="store_true", help="change nothing, only show")
     args = ap.parse_args(argv)
-    home = home or Path.home()
+    home = (home or Path.home()).resolve()
     vault = Path(args.vault).expanduser().resolve()
     output: list[str] = []
     try:

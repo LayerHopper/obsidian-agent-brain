@@ -45,9 +45,10 @@ class Setup(unittest.TestCase):
         pointer = (self.home / ".claude/CLAUDE.md").read_text(encoding="utf-8")
         self.assertIn("`claude-", pointer)
         self.assertIn("-laptop-1`", pointer)
-        self.assertIn(f"@{self.vault / 'AGENTS.md'}", pointer)
+        # setup.py writes the resolved path (macOS: /private/var instead of /var, Windows: long names).
+        self.assertIn(f"@{self.vault.resolve() / 'AGENTS.md'}", pointer)
         settings = json.loads((self.home / ".claude/settings.json").read_text(encoding="utf-8"))
-        self.assertIn(str(self.vault), settings["permissions"]["additionalDirectories"])
+        self.assertIn(str(self.vault.resolve()), settings["permissions"]["additionalDirectories"])
         self.assertTrue(brain.start_files(self.vault, self.home)[0]["in_registry"])
 
     def test_non_empty_target_stays_untouched(self):
